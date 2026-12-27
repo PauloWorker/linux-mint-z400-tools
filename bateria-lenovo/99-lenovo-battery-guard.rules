@@ -1,0 +1,1 @@
+SUBSYSTEM=="power_supply", KERNEL=="ACAD|BAT1", ACTION=="change", RUN+="/bin/systemctl start --no-block lenovo-battery-guard.service"

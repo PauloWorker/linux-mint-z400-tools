@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Monitor de Recursos
+Comment=Monitor em tempo real de CPU, RAM, Disco e GPUs
+Exec=/home/paulo/monitor-recursos/monitor_recursos.py
+Icon=utilities-system-monitor
+Terminal=true
+Categories=System;Monitor;
+StartupNotify=false

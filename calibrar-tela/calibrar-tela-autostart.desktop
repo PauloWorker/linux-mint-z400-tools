@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Calibracao de Tela (CTM/Gamma)
+Comment=Aplica o perfil salvo de cores, contraste e saturacao na tela LVDS-1
+Exec=/usr/local/bin/calibrar-tela --apply-saved
+Icon=preferences-desktop-display
+Terminal=false
+Hidden=false
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=3

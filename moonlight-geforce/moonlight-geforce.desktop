@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Name=Moonlight (GeForce)
+Comment=Abrir o Moonlight usando a GPU dedicada NVIDIA GeForce GT 635M
+Exec=/home/paulo/.local/bin/moonlight-geforce
+Icon=com.moonlight_stream.Moonlight
+Terminal=false
+Type=Application
+Categories=Qt;Game;Network;RemoteAccess;
+Keywords=nvidia;geforce;gamestream;stream;sunshine;remote play;
+PrefersNonDefaultGPU=true
+StartupNotify=true

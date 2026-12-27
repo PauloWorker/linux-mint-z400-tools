@@ -1,0 +1,15 @@
+[Desktop Entry]
+Name=Moonlight
+Comment=Stream games and other applications from another PC running Sunshine or GeForce Experience
+Exec=/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=moonlight com.moonlight_stream.Moonlight
+Icon=com.moonlight_stream.Moonlight
+Terminal=false
+Type=Application
+Categories=Qt;Game;Network;RemoteAccess;
+Keywords=nvidia;gamestream;stream;sunshine;remote play;
+Actions=geforce;
+X-Flatpak=com.moonlight_stream.Moonlight
+
+[Desktop Action geforce]
+Name=Abrir com GeForce GT 635M
+Exec=/home/paulo/.local/bin/moonlight-geforce

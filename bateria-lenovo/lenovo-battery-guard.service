@@ -1,0 +1,6 @@
+[Unit]
+Description=Gerenciador automatico de bateria Lenovo (conservation_mode 75%-80%)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/lenovo-battery-guard

@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+
+# Detecta se a GeForce (0000:01:00.0) usa o driver proprietário nvidia ou nouveau (Mesa)
+DRIVER=""
+if [ -L /sys/bus/pci/devices/0000:01:00.0/driver ]; then
+  DRIVER="$(basename "$(readlink /sys/bus/pci/devices/0000:01:00.0/driver)")"
+fi
+
+if [ "$DRIVER" = "nvidia" ]; then
+  exec /usr/bin/flatpak run \
+    --branch=stable --arch=x86_64 --command=moonlight \
+    --env=__NV_PRIME_RENDER_OFFLOAD=1 \
+    --env=__GLX_VENDOR_LIBRARY_NAME=nvidia \
+    --env=__VK_LAYER_NV_optimus=NVIDIA_only \
+    com.moonlight_stream.Moonlight "$@"
+else
+  exec /usr/bin/flatpak run \
+    --branch=stable --arch=x86_64 --command=moonlight \
+    --env=DRI_PRIME=pci-0000_01_00_0 \
+    com.moonlight_stream.Moonlight "$@"
+fi

@@ -1,0 +1,11 @@
+[Unit]
+Description=Executa lenovo-battery-guard periodicamente
+
+[Timer]
+OnBootSec=15s
+OnUnitActiveSec=60s
+AccuracySec=10s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

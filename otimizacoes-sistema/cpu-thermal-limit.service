@@ -1,0 +1,11 @@
+[Unit]
+Description=Aplicar limite termico seguro para CPU Intel (no_turbo, 2.2GHz, RAPL 18W/22W)
+After=multi-user.target thermald.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/apply-cpu-thermal-limit.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,84 @@
+#!/bin/sh
+set -eu
+
+CONF="/etc/lenovo-battery-guard.conf"
+STATE_DIR="/var/lib/lenovo-battery-guard"
+MODE_FILE="$STATE_DIR/mode"
+SAW_AC_FILE="$STATE_DIR/full_once_saw_ac"
+CM_PATH="/sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode"
+BAT_CAP_PATH="/sys/class/power_supply/BAT1/capacity"
+BAT_STAT_PATH="/sys/class/power_supply/BAT1/status"
+AC_PATH="/sys/class/power_supply/ACAD/online"
+
+STOP_PERCENT=80
+START_PERCENT=75
+[ -r "$CONF" ] && . "$CONF"
+
+show_status() {
+  cap="$(cat "$BAT_CAP_PATH" 2>/dev/null || echo '?')"
+  stat="$(cat "$BAT_STAT_PATH" 2>/dev/null || echo '?')"
+  ac="$(cat "$AC_PATH" 2>/dev/null || echo '?')"
+  cm="$(cat "$CM_PATH" 2>/dev/null || echo '?')"
+  mode="auto"
+  [ -r "$MODE_FILE" ] && mode="$(cat "$MODE_FILE" | tr -d '[:space:]')"
+
+  ac_txt="Na bateria"
+  [ "$ac" = "1" ] && ac_txt="Na tomada"
+
+  cm_txt="Desligado (0 — carga liberada)"
+  [ "$cm" = "1" ] && cm_txt="Ativo (1 — carga pausada pelo EC Lenovo)"
+
+  case "$mode" in
+    full_once) mode_txt="100% uma vez (volta ao automatico ao desconectar a tomada)" ;;
+    conservation) mode_txt="Conservacao fixa (~60% na tomada)" ;;
+    *) mode_txt="Automatico inteligente (carrega ate ${STOP_PERCENT}%, retoma abaixo de ${START_PERCENT}%)" ;;
+  esac
+
+  printf "Bateria:            %s%% (%s)\n" "$cap" "$stat"
+  printf "Alimentacao:        %s\n" "$ac_txt"
+  printf "conservation_mode:  %s\n" "$cm_txt"
+  printf "Modo ativo:         %s\n" "$mode_txt"
+}
+
+cmd="${1:-status}"
+case "$cmd" in
+  status|-s|--status)
+    show_status
+    ;;
+  auto)
+    sudo mkdir -p "$STATE_DIR"
+    echo "auto" | sudo tee "$MODE_FILE" >/dev/null
+    sudo rm -f "$SAW_AC_FILE"
+    sudo /usr/local/sbin/lenovo-battery-guard
+    show_status
+    ;;
+  100|full)
+    sudo mkdir -p "$STATE_DIR"
+    echo "full_once" | sudo tee "$MODE_FILE" >/dev/null
+    sudo rm -f "$SAW_AC_FILE"
+    sudo /usr/local/sbin/lenovo-battery-guard
+    show_status
+    ;;
+  60|conservacao|conservation)
+    sudo mkdir -p "$STATE_DIR"
+    echo "conservation" | sudo tee "$MODE_FILE" >/dev/null
+    sudo rm -f "$SAW_AC_FILE"
+    sudo /usr/local/sbin/lenovo-battery-guard
+    show_status
+    ;;
+  -h|--help|help)
+    cat <<USAGE
+Uso: bateria-modo [comando]
+
+Comandos:
+  status        Mostra o estado atual da bateria e do modo (padrao)
+  auto          Modo automatico inteligente (${START_PERCENT}%-${STOP_PERCENT}%)
+  100 | full    Libera carga ate 100% uma vez (volta ao auto ao tirar da tomada)
+  60            Trava no modo conservacao classico da Lenovo (~60%)
+USAGE
+    ;;
+  *)
+    echo "Opcao invalida: $cmd (use: bateria-modo --help)" >&2
+    exit 1
+    ;;
+esac

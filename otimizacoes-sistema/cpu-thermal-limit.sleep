@@ -1,0 +1,4 @@
+#!/bin/sh
+case "$1" in
+  post) /usr/local/sbin/apply-cpu-thermal-limit.sh ;;
+esac

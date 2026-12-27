@@ -1,0 +1,14 @@
+# Binários compilados
+winprint/winprint
+*.o
+*.so
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Arquivos temporários / backups
+*.bak
+*.swp
+*~
+.DS_Store

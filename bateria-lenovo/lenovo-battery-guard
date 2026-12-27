@@ -1,0 +1,77 @@
+#!/bin/sh
+set -eu
+
+CONF="/etc/lenovo-battery-guard.conf"
+STATE_DIR="/var/lib/lenovo-battery-guard"
+MODE_FILE="$STATE_DIR/mode"
+SAW_AC_FILE="$STATE_DIR/full_once_saw_ac"
+
+CM_PATH="/sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode"
+BAT_CAP_PATH="/sys/class/power_supply/BAT1/capacity"
+BAT_STAT_PATH="/sys/class/power_supply/BAT1/status"
+AC_PATH="/sys/class/power_supply/ACAD/online"
+
+STOP_PERCENT=80
+START_PERCENT=75
+[ -r "$CONF" ] && . "$CONF"
+
+mkdir -p "$STATE_DIR"
+
+if [ ! -w "$CM_PATH" ] || [ ! -r "$BAT_CAP_PATH" ] || [ ! -r "$AC_PATH" ]; then
+  exit 0
+fi
+
+CAP="$(cat "$BAT_CAP_PATH")"
+STAT="$(cat "$BAT_STAT_PATH" 2>/dev/null || echo Unknown)"
+AC="$(cat "$AC_PATH")"
+CUR_CM="$(cat "$CM_PATH")"
+MODE="auto"
+[ -r "$MODE_FILE" ] && MODE="$(cat "$MODE_FILE" | tr -d '[:space:]')"
+[ -n "$MODE" ] || MODE="auto"
+
+set_cm() {
+  target="$1"
+  reason="$2"
+  if [ "$CUR_CM" != "$target" ]; then
+    echo "$target" > "$CM_PATH"
+    CUR_CM="$target"
+    logger -t lenovo-battery-guard "conservation_mode=$target (bat=${CAP}% ${STAT}, ac=${AC}, mode=${MODE}: ${reason})"
+  fi
+}
+
+case "$MODE" in
+  full_once)
+    if [ "$AC" = "1" ]; then
+      echo 1 > "$SAW_AC_FILE"
+      set_cm 0 "carga liberada ate 100% (uma vez)"
+    else
+      if [ -f "$SAW_AC_FILE" ]; then
+        rm -f "$SAW_AC_FILE"
+        echo "auto" > "$MODE_FILE"
+        MODE="auto"
+        logger -t lenovo-battery-guard "carregador desconectado apos modo 100%; retornando para modo auto (${START_PERCENT}%-${STOP_PERCENT}%)"
+        if [ "$CAP" -ge "$STOP_PERCENT" ]; then
+          set_cm 1 "retorno ao modo auto acima de ${STOP_PERCENT}%"
+        elif [ "$CAP" -le "$START_PERCENT" ]; then
+          set_cm 0 "retorno ao modo auto abaixo de ${START_PERCENT}%"
+        fi
+      else
+        set_cm 0 "aguardando conectar carregador para carga ate 100%"
+      fi
+    fi
+    ;;
+
+  conservation)
+    rm -f "$SAW_AC_FILE"
+    set_cm 1 "modo conservacao fixo (~60%)"
+    ;;
+
+  auto|*)
+    rm -f "$SAW_AC_FILE"
+    if [ "$CAP" -ge "$STOP_PERCENT" ]; then
+      set_cm 1 "atingiu teto de ${STOP_PERCENT}% (cortando carga)"
+    elif [ "$CAP" -le "$START_PERCENT" ]; then
+      set_cm 0 "abaixo de ${START_PERCENT}% (liberando carga ate ${STOP_PERCENT}%)"
+    fi
+    ;;
+esac

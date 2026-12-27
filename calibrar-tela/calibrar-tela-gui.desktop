@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Calibração de Tela
+Comment=Ajustar cores, contraste e saturação da tela em hardware (CTM + Gamma)
+Exec=/usr/local/bin/calibrar-tela-gui
+Icon=preferences-desktop-display
+Terminal=false
+Categories=Settings;HardwareSettings;GTK;
+StartupWMClass=calibrar_tela_gui.py
+StartupNotify=true
