@@ -99,7 +99,7 @@ Resumo enxuto de **todos os programas criados**, **comandos úteis** e **configu
 
 ### Redução de Temperatura da CPU (97°C → ~61–68°C)
 - Perfil trocado de `performance` para **`power-saver`** (`powerprofilesctl`).
-- **Turbo Boost desativado** (`no_turbo=1`) e **clock máximo em 2,2 GHz** via `/usr/local/sbin/apply-cpu-thermal-limit.sh`, serviço `cpu-thermal-limit.service` e hook `/lib/systemd/system-sleep/cpu-thermal-limit`.
+- **Turbo Boost desativado** (`no_turbo=1`) e **clock máximo em 2,6 GHz** (sobe dinamicamente de 1,2 GHz até 2,6 GHz sob carga pesada) via `/usr/local/sbin/apply-cpu-thermal-limit.sh`, serviço `cpu-thermal-limit.service` e hook `/lib/systemd/system-sleep/cpu-thermal-limit`.
   - *Reverter*: `sudo systemctl disable --now cpu-thermal-limit.service`
 
 ### Controle de Brilho da Tela (Backlight Lenovo)

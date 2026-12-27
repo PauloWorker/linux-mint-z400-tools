@@ -4,7 +4,7 @@ Arquivos de configuração aplicados para estabilidade térmica, rede, ZRAM e re
 
 | Arquivo | Destino no Sistema | Função |
 | --- | --- | --- |
-| `apply-cpu-thermal-limit.sh` | `/usr/local/sbin/` | Desativa Turbo Boost (`no_turbo=1`) e limita clock a 2,2 GHz |
+| `apply-cpu-thermal-limit.sh` | `/usr/local/sbin/` | Desativa Turbo Boost (`no_turbo=1`) e limita clock máximo a 2,6 GHz |
 | `cpu-thermal-limit.service` | `/etc/systemd/system/` | Aplica o limite térmico automaticamente no boot |
 | `cpu-thermal-limit.sleep` | `/lib/systemd/system-sleep/cpu-thermal-limit` | Reaplica o limite térmico após suspensão |
 | `zz-wifi-powersave-off.conf` | `/etc/NetworkManager/conf.d/` | Desativa Wi-Fi Power Save (menor jitter/latência) |
