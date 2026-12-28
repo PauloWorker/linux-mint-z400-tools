@@ -14,6 +14,7 @@ Consulte o manual enxuto completo com todos os comandos e alterações em **[MAN
 | [`winprint/`](winprint/) | **C (C11)** + GTK 3 + Cairo | Captura de tela super leve (~31 KB) estilo Windows 10 (`Shift + Super + S`), copia PNG para `Ctrl+V` e pergunta antes de salvar |
 | [`bateria-lenovo/`](bateria-lenovo/) | Shell + `systemd` + `udev` | Sistema automático 75%–80% usando o `conservation_mode` nativo do EC da Lenovo + comando `bateria-modo` |
 | [`moonlight-geforce/`](moonlight-geforce/) | Shell + `.desktop` | Launcher opcional para abrir o Moonlight Flatpak na GPU dedicada GeForce (auto-detecta `nouveau` vs `nvidia`) |
+| [`icsee-vms/`](icsee-vms/) | Shell + Wine 10 + `.desktop` | Launcher e configuração do **VMS do iCSee** instalado em prefixo Wine isolado no Disco D (`/mnt/disco-d/Programs/VMS`) |
 | [`otimizacoes-sistema/`](otimizacoes-sistema/) | `systemd`, `sysctl`, `modprobe` | Limite térmico da CPU, Wi-Fi power save off, TCP BBR + `fq`, `iwlwifi` TX agg, ZRAM e limite do `journald` |
 
 ## Documentação Completa

@@ -80,6 +80,8 @@ Resumo enxuto de **todos os programas criados**, **comandos úteis** e **configu
 | **smartmontools** | `sudo smartctl -H /dev/sda` | Consultar saúde SMART do SSD e HD |
 | **systemd-zram-generator** | Automático (`swapon --show`) | Swap compactada em RAM (ZRAM) |
 | **libgtk-3-dev + xclip + libncurses-dev** | Dependências de compilação C | Compilação do `winprint` (GTK 3) e do `monitor-recursos` (`ncursesw`) |
+| **Wine 10 (`wine64` + `wine32`)** | `wine` | Camada de compatibilidade para rodar aplicativos Windows no Linux |
+| **VMS do iCSee (`V2.0.28.1`)** | `icsee-vms` ou atalho `VMS.desktop` | Monitoramento de câmeras iCSee/XMeye instalado no Disco D (`/mnt/disco-d/Programs/VMS`) |
 
 ---
 
@@ -139,6 +141,7 @@ Resumo enxuto de **todos os programas criados**, **comandos úteis** e **configu
 | `bateria-modo 100` | Liberar carga até 100% uma vez (volta ao auto ao desplugar) |
 | `bateria-modo auto` / `60` | Voltar ao modo automático (80%) ou conservação fixa (60%) |
 | `moonlight-geforce` | Abrir o Moonlight usando a GPU GeForce GT 635M |
+| `icsee-vms` | Abrir o aplicativo de câmeras **VMS do iCSee** (instalado no Disco D via Wine) |
 | `winprint` *(ou `Shift+Win+S`)* | Capturar área da tela, copiar para `Ctrl+V` e perguntar se salva em `~/Pictures/PrintScreens` |
 | `sensors` | Conferir rapidamente as temperaturas da CPU e GPU |
 | `powerprofilesctl get` / `set balanced` | Ver ou trocar o perfil de energia do sistema |

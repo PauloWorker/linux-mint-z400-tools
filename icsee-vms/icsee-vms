@@ -1,0 +1,5 @@
+#!/bin/sh
+export WINEPREFIX="/mnt/disco-d/Programs/VMS/prefix"
+export WINEDLLOVERRIDES="mscoree,mshtml="
+cd "/mnt/disco-d/Programs/VMS/prefix/drive_c/Program Files/VMS" || exit 1
+exec wine "C:\\Program Files\\VMS\\VMS.exe" "$@"

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=VMS (iCSee)
+Comment=Aplicativo de câmeras VMS do iCSee (Wine em /mnt/disco-d/Programs/VMS)
+Exec=/usr/local/bin/icsee-vms
+Icon=71C2_VMS.0
+Terminal=false
+Categories=AudioVideo;Video;Network;
+StartupNotify=true
+StartupWMClass=vms.exe
