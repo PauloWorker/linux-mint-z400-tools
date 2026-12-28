@@ -1,5 +1,6 @@
 # Binários compilados
 winprint/winprint
+cooler-lenovo/lenovo-fan-guard
 *.o
 *.so
 

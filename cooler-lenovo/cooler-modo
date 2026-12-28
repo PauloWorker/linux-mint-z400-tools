@@ -1,0 +1,55 @@
+#!/bin/sh
+set -eu
+
+STATE_DIR="/var/lib/lenovo-fan-guard"
+MODE_FILE="$STATE_DIR/mode"
+STATUS_FILE="/run/lenovo-fan-guard.status"
+
+show_status() {
+  policy="auto"
+  fan_mode="1"
+  max_freq="?"
+  temp_c="?"
+  if [ -r "$STATUS_FILE" ]; then
+    . "$STATUS_FILE"
+    max_freq="${max_freq_mhz:-?}"
+  fi
+  case "$fan_mode" in
+    4) fan_txt="4 — Resfriamento Reforcado (alta rotacao)" ;;
+    0) fan_txt="0 — Super Silencioso" ;;
+    *) fan_txt="1 — Padrao Equilibrado" ;;
+  esac
+  printf "Servico:       %s\n" "$(systemctl is-active lenovo-fan-guard.service 2>/dev/null || echo desconhecido)"
+  printf "Politica:      %s\n" "$policy"
+  printf "Modo EC atual: %s\n" "$fan_txt"
+  printf "CPU atual:     %s MHz  |  Temp: %s °C\n" "$max_freq" "$temp_c"
+}
+
+cmd="${1:-status}"
+case "$cmd" in
+  status|-s|--status)
+    show_status
+    ;;
+  auto|forte|padrao|silencioso)
+    sudo mkdir -p "$STATE_DIR"
+    echo "$cmd" | sudo tee "$MODE_FILE" >/dev/null
+    sleep 2
+    show_status
+    ;;
+  -h|--help|help)
+    cat <<USAGE
+Uso: cooler-modo [comando]
+
+Comandos:
+  status        Mostra o estado atual do cooler, clock e temperatura (padrao)
+  auto          Automatico: ativa fan_mode=4 ao bater ~2.6 GHz (>=2.5 GHz) ou >=74°C
+  forte         Forca resfriamento reforcado (fan_mode=4)
+  padrao        Forca modo padrao equilibrado (fan_mode=1)
+  silencioso    Forca modo super silencioso (fan_mode=0)
+USAGE
+    ;;
+  *)
+    echo "Opcao invalida: $cmd (use: cooler-modo --help)" >&2
+    exit 1
+    ;;
+esac
