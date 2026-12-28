@@ -1,44 +1,27 @@
-# Monitor de Recursos para Linux
+# Monitor de Recursos para Linux (C Nativo + ncursesw)
 
-Monitor de recursos em tempo real no terminal para acompanhar **CPU**, **Memória RAM & Swap**, **Discos & I/O**, **GPUs** (Intel, AMD e NVIDIA) e **Top Processos**.
+Monitor em tempo real **ultra-leve em C11 + `ncursesw`** (lê diretamente `/proc` e `/sys`, sem subprocessos no loop — **< 1% CPU e ~2–3 MB de RAM**).
 
-## Como executar
+Monitora **CPU** (total, por núcleo, clock e temperatura), **RAM & Swap**, **Discos & I/O**, **GPUs** (Intel/AMD/NVIDIA DRM), **Bateria** e **Top Processos**.
 
-Execute diretamente pelo script:
-
-```bash
-~/monitor-recursos/monitor_recursos.py
-```
-
-Opcionalmente, crie um atalho em `~/.local/bin` para executar de qualquer diretório como `monitor-recursos`:
+## Compilar e executar
 
 ```bash
-mkdir -p ~/.local/bin
-ln -sf ~/monitor-recursos/monitor_recursos.py ~/.local/bin/monitor-recursos
+make
+sudo install -m 0755 monitor-recursos /usr/local/bin/monitor-recursos
 monitor-recursos
 ```
 
-## Opções de linha de comando
+## Opções
+- `-i`, `--interval SEG`: intervalo de atualização em segundos (padrão: `1.5`, mínimo: `0.5`)
+- `--once`: imprime snapshot único e sai
+- `--sort cpu|ram`: ordenação inicial dos processos
+- `--no-procs`: oculta a tabela de processos
 
-| Opção | Descrição |
-| --- | --- |
-| `-i`, `--interval SEGUNDOS` | Define o intervalo de atualização (padrão: `1.0`, mínimo: `0.2`). |
-| `--once` | Exibe um único snapshot dos recursos e encerra. |
-| `--sort cpu\|ram` | Ordenação inicial da tabela de processos (padrão: `cpu`). |
-| `--procs N` | Quantidade de processos exibidos (padrão: `6`). |
-| `--no-procs` | Oculta o painel de Top Processos. |
-
-## Atalhos no modo interativo
-
-- `q` ou `Ctrl+C`: Sair
-- `p` ou `Espaço`: Pausar / Retomar
-- `s`: Alternar ordenação de processos entre **CPU** e **RAM**
-- `+` / `-`: Aumentar / Diminuir intervalo de atualização
-- `r`: Atualizar imediatamente
-
-## Suporte a GPUs
-
-- **NVIDIA (driver proprietário)**: usa `nvidia-smi` (uso %, VRAM, temperatura, energia, clock e ventoinha).
-- **AMD (`amdgpu`)**: lê métricas via `/sys/class/drm` e `hwmon` (uso %, VRAM, temperatura, energia e ventoinha).
-- **Intel (`i915` / `xe`)**: lê clock atual/máximo, estado de energia e sensores via `/sys/class/drm`.
-- **NVIDIA open-source (`nouveau`)**: exibe modelo, estado de energia (inclusive quando em economia `D3cold` no Optimus) e sensores `hwmon` quando ativa.
+## Atalhos no modo ao vivo
+- `q` / `Ctrl+C`: sair
+- `p` / `Espaço`: pausar / retomar
+- `s`: alternar ordenação (**CPU** / **RAM**)
+- `t`: mostrar / ocultar tabela de processos
+- `+` / `-`: aumentar / diminuir intervalo
+- `r`: atualizar imediatamente

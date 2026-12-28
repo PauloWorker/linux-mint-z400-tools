@@ -1,5 +1,6 @@
 # Binários compilados
 winprint/winprint
+monitor-recursos/monitor-recursos
 *.o
 *.so
 

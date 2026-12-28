@@ -8,7 +8,7 @@ Consulte o manual enxuto completo com todos os comandos e alterações em **[MAN
 
 | Pasta | Linguagem / Stack | Descrição |
 | --- | --- | --- |
-| [`monitor-recursos/`](monitor-recursos/) | Python 3 (`psutil`, `rich`) | Monitor de CPU, RAM, Swap, Discos/I/O, GPUs (`i915`/`nouveau`/`nvidia-smi`) e processos ao vivo no terminal |
+| [`monitor-recursos/`](monitor-recursos/) | **C (C11)** + `ncursesw` | Monitor ultra-leve (< 1% CPU, ~3 MB RAM) de CPU, RAM, Swap, Discos/I/O, GPUs, Bateria e processos ao vivo |
 | [`monitor-rede/`](monitor-rede/) | Python 3 (`psutil`, `rich`) | Monitor de tráfego de rede em tempo real (Mbps, MB/s, sparklines, ping/jitter, Wi-Fi) + Speedtest integrado |
 | [`calibrar-tela/`](calibrar-tela/) | Python 3 + GTK 3 + `libXrandr` | Calibrador de saturação (CTM 3×3 em hardware), contraste (Gamma) e temperatura de cor com CLI e app gráfico |
 | [`winprint/`](winprint/) | **C (C11)** + GTK 3 + Cairo | Captura de tela super leve (~31 KB) estilo Windows 10 (`Shift + Super + S`), copia PNG para `Ctrl+V` e pergunta antes de salvar |

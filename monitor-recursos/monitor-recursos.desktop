@@ -2,8 +2,8 @@
 Version=1.0
 Type=Application
 Name=Monitor de Recursos
-Comment=Monitor em tempo real de CPU, RAM, Disco e GPUs
-Exec=/home/paulo/monitor-recursos/monitor_recursos.py
+Comment=Monitor ultra-leve em C (CPU, RAM, Disco, GPUs e Bateria)
+Exec=/usr/local/bin/monitor-recursos
 Icon=utilities-system-monitor
 Terminal=true
 Categories=System;Monitor;

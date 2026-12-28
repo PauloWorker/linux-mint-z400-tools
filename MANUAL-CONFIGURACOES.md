@@ -6,15 +6,16 @@ Resumo enxuto de **todos os programas criados**, **comandos úteis** e **configu
 
 ## 1. Programas Criados para Você
 
-### A) Monitor de Recursos (CPU, RAM, Disco, GPUs e Processos)
-- **Onde está**: `~/monitor-recursos/monitor_recursos.py`
+### A) Monitor de Recursos em C Nativo (CPU, RAM, Disco, GPUs, Bateria e Processos)
+- **Onde está**: `~/monitor-recursos/monitor_recursos.c` + `Makefile` (binário nativo de **47 KB** em `/usr/local/bin/monitor-recursos`, **< 1% CPU e ~3 MB RAM**)
 - **Atalho na Área de Trabalho**: `monitor-recursos.desktop`
 - **Comandos**:
-  - `~/monitor-recursos/monitor_recursos.py` — abre o monitor ao vivo no terminal
-  - `~/monitor-recursos/monitor_recursos.py --once` — exibe um snapshot rápido e encerra
-  - `~/monitor-recursos/monitor_recursos.py -i 0.5` — atualiza a cada 0,5 segundo
-  - `~/monitor-recursos/monitor_recursos.py --sort ram` — ordena processos por RAM
-  - **Atalhos ao vivo**: `q` sair · `p`/`Espaço` pausar · `s` alternar CPU/RAM · `+`/`-` intervalo · `r` atualizar
+  - `monitor-recursos` — abre o monitor ao vivo no terminal
+  - `monitor-recursos --once` — exibe um snapshot rápido e encerra
+  - `monitor-recursos -i 1.0` — define intervalo em segundos (padrão: `1.5s`)
+  - `monitor-recursos --sort ram` — ordena processos por RAM
+  - `monitor-recursos --no-procs` — oculta a lista de processos
+  - **Atalhos ao vivo**: `q` sair · `p`/`Espaço` pausar · `s` alternar CPU/RAM · `t` mostrar/ocultar processos · `+`/`-` intervalo · `r` atualizar
 
 ### B) Monitor de Velocidade de Internet & Speedtest
 - **Onde está**: `~/monitor-rede/monitor_rede.py` (comando global: `monitor-rede`)
@@ -78,7 +79,7 @@ Resumo enxuto de **todos os programas criados**, **comandos úteis** e **configu
 | **steam-devices** | Automático (`udev`) | Permissões `hidraw` para controles (PS4/PS5/Xbox) no Linux/Flatpak |
 | **smartmontools** | `sudo smartctl -H /dev/sda` | Consultar saúde SMART do SSD e HD |
 | **systemd-zram-generator** | Automático (`swapon --show`) | Swap compactada em RAM (ZRAM) |
-| **libgtk-3-dev + xclip** | Dependências do `winprint` | Compilação C/GTK 3 e persistência de imagens PNG no `Ctrl+V` |
+| **libgtk-3-dev + xclip + libncurses-dev** | Dependências de compilação C | Compilação do `winprint` (GTK 3) e do `monitor-recursos` (`ncursesw`) |
 
 ---
 
@@ -129,7 +130,7 @@ Resumo enxuto de **todos os programas criados**, **comandos úteis** e **configu
 
 | Comando | Para que serve |
 | --- | --- |
-| `~/monitor-recursos/monitor_recursos.py` | Ver uso de CPU, RAM, Disco, GPUs e processos ao vivo |
+| `monitor-recursos` | Ver uso de CPU, RAM, Disco, GPUs, bateria e processos ao vivo (C nativo) |
 | `monitor-rede` | Ver velocidade de internet, ping e sinal Wi-Fi ao vivo |
 | `monitor-rede --speedtest` | Testar velocidade real (Download, Upload, Ping e DNS) |
 | `calibrar-tela-gui` | Abrir janela gráfica para ajustar cores, contraste e saturação |
