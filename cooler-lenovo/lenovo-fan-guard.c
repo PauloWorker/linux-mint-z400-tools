@@ -1,9 +1,9 @@
 /*
  * lenovo-fan-guard — Daemon leve em C para controle automatico do cooler Lenovo IdeaPad.
  *
- * Quando a CPU encosta em 2.6 GHz (>= 2500 MHz) ou temperatura >= 74 C:
+ * Quando a temperatura da CPU atingir >= 75.0 C:
  *   -> ativa fan_mode = 4 (Efficient Thermal Dissipation / ventilacao reforcada)
- * Quando volta abaixo de 2200 MHz e < 66 C por 15 segundos seguidos:
+ * Quando esfriar para <= 67.0 C por 15 segundos seguidos:
  *   -> retorna fan_mode = 1 (Standard / silencioso equilibrado)
  *
  * Modos manuais opcionais via /var/lib/lenovo-fan-guard/mode:
@@ -26,10 +26,8 @@
 #define MODE_FILE     "/var/lib/lenovo-fan-guard/mode"
 #define STATUS_FILE   "/run/lenovo-fan-guard.status"
 
-#define HIGH_FREQ_KHZ 2500000L /* dispara ao encostar nos 2.6 GHz */
-#define LOW_FREQ_KHZ  2200000L /* histerese para voltar ao padrao */
-#define HIGH_TEMP_MC  74000L   /* 74.0 C */
-#define LOW_TEMP_MC   66000L   /* 66.0 C */
+#define HIGH_TEMP_MC  75000L   /* 75.0 C: ativa ventilacao reforcada */
+#define LOW_TEMP_MC   67000L   /* 67.0 C: histerese para voltar ao padrao */
 #define COOLDOWN_SECS 15       /* tempo minimo frio antes de reduzir */
 #define POLL_SECS     2
 
@@ -119,7 +117,7 @@ int main(void) {
     signal(SIGINT, handle_signal);
 
     openlog("lenovo-fan-guard", LOG_PID, LOG_DAEMON);
-    syslog(LOG_INFO, "Iniciado (dispara fan_mode=4 em >=2.5 GHz ou >=74C; volta a fan_mode=1 apos %ds frio)",
+    syslog(LOG_INFO, "Iniciado (dispara fan_mode=4 apenas em >=75.0 C; volta a fan_mode=1 apos %ds em <=67.0 C)",
            COOLDOWN_SECS);
 
     int current_fan = -1;
@@ -143,12 +141,12 @@ int main(void) {
             desired_fan = 0;
             cool_elapsed = 0;
         } else {
-            /* Modo automatico */
-            if (max_khz >= HIGH_FREQ_KHZ || temp_mc >= HIGH_TEMP_MC) {
+            /* Modo automatico baseado apenas em temperatura */
+            if (temp_mc >= HIGH_TEMP_MC) {
                 desired_fan = 4;
                 cool_elapsed = 0;
             } else if (current_fan == 4) {
-                if (max_khz < LOW_FREQ_KHZ && temp_mc < LOW_TEMP_MC) {
+                if (temp_mc <= LOW_TEMP_MC) {
                     cool_elapsed += POLL_SECS;
                     if (cool_elapsed >= COOLDOWN_SECS) {
                         desired_fan = 1;

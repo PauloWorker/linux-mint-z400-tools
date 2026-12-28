@@ -13,7 +13,7 @@ Consulte o manual enxuto completo com todos os comandos e alterações em **[MAN
 | [`calibrar-tela/`](calibrar-tela/) | Python 3 + GTK 3 + `libXrandr` | Calibrador de saturação (CTM 3×3 em hardware), contraste (Gamma) e temperatura de cor com CLI e app gráfico |
 | [`winprint/`](winprint/) | **C (C11)** + GTK 3 + Cairo | Captura de tela super leve (~31 KB) estilo Windows 10 (`Shift + Super + S`), copia PNG para `Ctrl+V` e pergunta antes de salvar |
 | [`bateria-lenovo/`](bateria-lenovo/) | Shell + `systemd` + `udev` | Sistema automático 75%–80% usando o `conservation_mode` nativo do EC da Lenovo + comando `bateria-modo` |
-| [`cooler-lenovo/`](cooler-lenovo/) | **C (C11)** + `systemd` | Daemon leve (`lenovo-fan-guard`) que ativa resfriamento reforçado (`fan_mode=4`) ao bater ~2,6 GHz ou ≥74°C + `cooler-modo` |
+| [`cooler-lenovo/`](cooler-lenovo/) | **C (C11)** + `systemd` | Daemon leve (`lenovo-fan-guard`) que ativa resfriamento reforçado (`fan_mode=4`) apenas quando a CPU atinge ≥ 75°C + `cooler-modo` |
 | [`moonlight-geforce/`](moonlight-geforce/) | Shell + `.desktop` | Launcher opcional para abrir o Moonlight Flatpak na GPU dedicada GeForce (auto-detecta `nouveau` vs `nvidia`) |
 | [`otimizacoes-sistema/`](otimizacoes-sistema/) | `systemd`, `sysctl`, `modprobe` | Limite térmico da CPU, Wi-Fi power save off, TCP BBR + `fq`, `iwlwifi` TX agg, ZRAM e limite do `journald` |
 

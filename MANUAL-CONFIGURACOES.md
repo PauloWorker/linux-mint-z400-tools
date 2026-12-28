@@ -65,7 +65,7 @@ Resumo enxuto de **todos os programas criados**, **comandos úteis** e **configu
 
 ### G) Controle Automático do Cooler Lenovo (`lenovo-fan-guard` em C)
 - **Onde está**: `/usr/local/sbin/lenovo-fan-guard` (~15 KB, código em `~/linux-mint-z400-tools/cooler-lenovo/`) + `/usr/local/bin/cooler-modo`
-- **Como funciona**: monitora o clock/temperatura a cada 2s; ao bater **~2,6 GHz (≥ 2,5 GHz)** ou **≥ 74°C**, ativa o modo de resfriamento reforçado do EC da Lenovo (`fan_mode=4`); quando esfria (< 2,2 GHz e < 66°C por 15s), volta para `fan_mode=1` (padrão). *(O Z400 não expõe PWM em % exata; `fan_mode=4` é o perfil forte nativo.)*
+- **Como funciona**: monitora a temperatura da CPU a cada 2s; **apenas quando atingir ≥ 75°C**, ativa o modo de resfriamento reforçado do EC da Lenovo (`fan_mode=4`); quando esfria para **≤ 67°C por 15s**, volta para `fan_mode=1` (padrão). *(O Z400 não expõe PWM em % exata; `fan_mode=4` é o perfil forte nativo.)*
 - **Comandos**:
   - `cooler-modo` — mostra status do serviço, modo EC, clock e temperatura
   - `cooler-modo auto` — modo automático (padrão ativo)
@@ -146,7 +146,7 @@ Resumo enxuto de **todos os programas criados**, **comandos úteis** e **configu
 | `bateria-modo 100` | Liberar carga até 100% uma vez (volta ao auto ao desplugar) |
 | `bateria-modo auto` / `60` | Voltar ao modo automático (80%) ou conservação fixa (60%) |
 | `cooler-modo` | Ver status do controle automático do cooler Lenovo |
-| `cooler-modo auto` / `forte` / `padrao` | Alternar política do cooler (automático ~2,6 GHz, forte ou padrão) |
+| `cooler-modo auto` / `forte` / `padrao` | Alternar política do cooler (automático ≥ 75°C, forte ou padrão) |
 | `moonlight-geforce` | Abrir o Moonlight usando a GPU GeForce GT 635M |
 | `winprint` *(ou `Shift+Win+S`)* | Capturar área da tela, copiar para `Ctrl+V` e perguntar se salva em `~/Pictures/PrintScreens` |
 | `sensors` | Conferir rapidamente as temperaturas da CPU e GPU |

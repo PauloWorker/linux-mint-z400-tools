@@ -42,7 +42,7 @@ Uso: cooler-modo [comando]
 
 Comandos:
   status        Mostra o estado atual do cooler, clock e temperatura (padrao)
-  auto          Automatico: ativa fan_mode=4 ao bater ~2.6 GHz (>=2.5 GHz) ou >=74°C
+  auto          Automatico: ativa fan_mode=4 apenas quando temperatura >= 75°C (volta em <= 67°C)
   forte         Forca resfriamento reforcado (fan_mode=4)
   padrao        Forca modo padrao equilibrado (fan_mode=1)
   silencioso    Forca modo super silencioso (fan_mode=0)

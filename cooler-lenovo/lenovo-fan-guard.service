@@ -1,5 +1,5 @@
 [Unit]
-Description=Controle automatico do cooler Lenovo IdeaPad (fan_mode=4 em ~2.6 GHz)
+Description=Controle automatico do cooler Lenovo IdeaPad (fan_mode=4 em >= 75 C)
 After=multi-user.target cpu-thermal-limit.service
 
 [Service]
