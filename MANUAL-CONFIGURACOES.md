@@ -63,15 +63,6 @@ Resumo enxuto de **todos os programas criados**, **comandos úteis** e **configu
   - `winprint` — abre a seleção de captura de tela pelo terminal
   - `make -C ~/winprint` — recompila o binário C caso altere o código-fonte
 
-### G) Controle Automático do Cooler Lenovo (`lenovo-fan-guard` em C)
-- **Onde está**: `/usr/local/sbin/lenovo-fan-guard` (~15 KB, código em `~/linux-mint-z400-tools/cooler-lenovo/`) + `/usr/local/bin/cooler-modo`
-- **Como funciona**: monitora a temperatura da CPU a cada 2s; **apenas quando atingir ≥ 75°C**, ativa o modo de resfriamento reforçado do EC da Lenovo (`fan_mode=4`); quando esfria para **≤ 67°C por 15s**, volta para `fan_mode=1` (padrão). *(O Z400 não expõe PWM em % exata; `fan_mode=4` é o perfil forte nativo.)*
-- **Comandos**:
-  - `cooler-modo` — mostra status do serviço, modo EC, clock e temperatura
-  - `cooler-modo auto` — modo automático (padrão ativo)
-  - `cooler-modo forte` / `padrao` / `silencioso` — força manualmente `fan_mode` 4, 1 ou 0
-  - `journalctl -t lenovo-fan-guard` — histórico das trocas do cooler
-
 ---
 
 ## 2. Aplicativos Instalados
@@ -109,6 +100,7 @@ Resumo enxuto de **todos os programas criados**, **comandos úteis** e **configu
 ### Redução de Temperatura da CPU (97°C → ~61–68°C)
 - Perfil trocado de `performance` para **`power-saver`** (`powerprofilesctl`).
 - **Turbo Boost desativado** (`no_turbo=1`) e **clock máximo em 2,6 GHz** (sobe dinamicamente de 1,2 GHz até 2,6 GHz sob carga pesada) via `/usr/local/sbin/apply-cpu-thermal-limit.sh`, serviço `cpu-thermal-limit.service` e hook `/lib/systemd/system-sleep/cpu-thermal-limit`.
+- **Cooler sob controle nativo da BIOS (`fan_mode=0`)**: no IdeaPad Z400, gravar valores em `fan_mode` dispara a rotina de limpeza de poeira em pulsos, portanto o cooler fica no controle automático nativo do hardware + `thermald`.
   - *Reverter*: `sudo systemctl disable --now cpu-thermal-limit.service`
 
 ### Controle de Brilho da Tela (Backlight Lenovo)
@@ -145,8 +137,6 @@ Resumo enxuto de **todos os programas criados**, **comandos úteis** e **configu
 | `bateria-modo` | Ver status da bateria e do modo automático Lenovo (75%–80%) |
 | `bateria-modo 100` | Liberar carga até 100% uma vez (volta ao auto ao desplugar) |
 | `bateria-modo auto` / `60` | Voltar ao modo automático (80%) ou conservação fixa (60%) |
-| `cooler-modo` | Ver status do controle automático do cooler Lenovo |
-| `cooler-modo auto` / `forte` / `padrao` | Alternar política do cooler (automático ≥ 75°C, forte ou padrão) |
 | `moonlight-geforce` | Abrir o Moonlight usando a GPU GeForce GT 635M |
 | `winprint` *(ou `Shift+Win+S`)* | Capturar área da tela, copiar para `Ctrl+V` e perguntar se salva em `~/Pictures/PrintScreens` |
 | `sensors` | Conferir rapidamente as temperaturas da CPU e GPU |
