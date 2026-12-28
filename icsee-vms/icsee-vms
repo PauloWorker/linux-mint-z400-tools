@@ -1,5 +1,18 @@
 #!/bin/sh
 export WINEPREFIX="/mnt/disco-d/Programs/VMS/prefix"
-export WINEDLLOVERRIDES="mscoree,mshtml="
+export WINEDLLOVERRIDES="d3dx9_43=n,b;mscoree,mshtml="
+# Evita Vulkan incompleto da Intel HD 4000 (Ivy Bridge) e usa OpenGL 4.2 completo
+export VK_ICD_FILENAMES="/dev/null"
+
+if [ "${1:-}" = "--gdi" ]; then
+  shift
+  wine reg add "HKCU\\Software\\Wine\\Direct3D" /v renderer /t REG_SZ /d gdi /f >/dev/null 2>&1 || true
+  wine reg add "HKCU\\Software\\Wine\\Direct3D" /v DirectDrawRenderer /t REG_SZ /d gdi /f >/dev/null 2>&1 || true
+elif [ "${1:-}" = "--gl" ]; then
+  shift
+  wine reg add "HKCU\\Software\\Wine\\Direct3D" /v renderer /t REG_SZ /d gl /f >/dev/null 2>&1 || true
+  wine reg add "HKCU\\Software\\Wine\\Direct3D" /v DirectDrawRenderer /t REG_SZ /d opengl /f >/dev/null 2>&1 || true
+fi
+
 cd "/mnt/disco-d/Programs/VMS/prefix/drive_c/Program Files/VMS" || exit 1
 exec wine "C:\\Program Files\\VMS\\VMS.exe" "$@"
