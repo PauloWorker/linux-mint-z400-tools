@@ -81,7 +81,7 @@ Resumo enxuto de **todos os programas criados**, **comandos úteis** e **configu
 | **systemd-zram-generator** | Automático (`swapon --show`) | Swap compactada em RAM (ZRAM) |
 | **libgtk-3-dev + xclip + libncurses-dev** | Dependências de compilação C | Compilação do `winprint` (GTK 3) e do `monitor-recursos` (`ncursesw`) |
 | **Wine 10 (`wine64` + `wine32`)** | `wine` | Camada de compatibilidade para rodar aplicativos Windows no Linux |
-| **VMS do iCSee (`V2.0.28.1`)** | `icsee-vms` ou atalho `VMS.desktop` | Monitoramento de câmeras iCSee/XMeye no Disco D (`/mnt/disco-d/Programs/VMS`), com UFW local liberado e Wine `renderer=no3d` para exibir o vídeo |
+| **VMS do iCSee (`V2.0.28.1`)** | `icsee-vms` ou atalho `VMS.desktop` | Monitoramento de câmeras iCSee/XMeye no Disco D (`/mnt/disco-d/Programs/VMS`), com UFW local liberado e shim C `libvms_x11fix.so` para exibir o vídeo no Wine 10 |
 
 ---
 

@@ -4,19 +4,23 @@ export WINEDLLOVERRIDES="d3dx9_43=n,b;mscoree,mshtml="
 # Evita Vulkan incompleto da Intel HD 4000 (Ivy Bridge)
 export VK_ICD_FILENAMES="/dev/null"
 
-# Wine 10 wined3d aceita: no3d, gl, vulkan (nao aceita "gdi").
-# Com renderer=no3d, o wined3d nao cria superficie GLX sobre o HWND do video,
-# evitando que o winex11 deixe um buraco de clipping (XSetClipRectangles) no GC
-# da janela quando a H264Play.dll usa o GDIRender (StretchDIBits/StretchBlt).
+# Shim leve (LD_PRELOAD) que remove o clip mask preso do winex11 em XShmPutImage,
+# garantindo que o video renderizado pela H264Play.dll (GDIRender) apareca sempre.
+FIX_SO="/mnt/disco-d/Programs/VMS/libvms_x11fix.so"
+if [ -r "$FIX_SO" ]; then
+  if [ -n "${LD_PRELOAD:-}" ]; then
+    export LD_PRELOAD="$FIX_SO:$LD_PRELOAD"
+  else
+    export LD_PRELOAD="$FIX_SO"
+  fi
+fi
+
 if [ "${1:-}" = "--gl" ]; then
   shift
   wine reg add "HKCU\\Software\\Wine\\Direct3D" /v renderer /t REG_SZ /d gl /f >/dev/null 2>&1 || true
-else
-  if [ "${1:-}" = "--no3d" ] || [ "${1:-}" = "--gdi" ]; then
-    shift
-  fi
+elif [ "${1:-}" = "--no3d" ] || [ "${1:-}" = "--gdi" ]; then
+  shift
   wine reg add "HKCU\\Software\\Wine\\Direct3D" /v renderer /t REG_SZ /d no3d /f >/dev/null 2>&1 || true
-  wine reg delete "HKCU\\Software\\Wine\\Direct3D" /v DirectDrawRenderer /f >/dev/null 2>&1 || true
 fi
 
 cd "/mnt/disco-d/Programs/VMS/prefix/drive_c/Program Files/VMS" || exit 1
